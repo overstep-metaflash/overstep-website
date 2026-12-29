@@ -10,6 +10,7 @@ const redirected = {
   // Post and attachment identifiers; the browser keeps the #comment fragment.
   '/?p=4044': '/2017/04/07/11-la-fleur-qui-eleve/',
   '/index.php?p=4044': '/2017/04/07/11-la-fleur-qui-eleve/',
+  '/index.php': '/',
   '/?p=4044&utm=x': '/2017/04/07/11-la-fleur-qui-eleve/?utm=x',
   '/?attachment_id=3357': '/2014/05/13/dans-cette-foret/rdv/',
   '/?p=3384': '/2014/04/18/%CF%83%CE%BF%CF%86i%CE%B1/magnamatter/',

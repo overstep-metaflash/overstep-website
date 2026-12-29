@@ -25,7 +25,7 @@ function legacyPath(path, params, posts) {
       params.delete('m');
       return `/${month[1]}/${month[2]}/`;
     }
-    return null;
+    return path === '/index.php' ? '/' : null;
   }
 
   // Category and tag feeds are published next to their archive page.

@@ -9,6 +9,7 @@
   Pages preview stays the default.
 - Add a Cloudflare Worker, not yet deployed, that answers old WordPress addresses
   (`/?p=ID`, feeds, author archive, sitemap) with permanent HTTP redirects.
+- Document the redirect of `overstep.fr` and `www.overstep.fr` to the blog.
 - Remove the early migration notes from the tree; they remain in Git history.
 - Organize article source filenames by local publication date and original URL
   slug, preserving public URLs and comment associations.

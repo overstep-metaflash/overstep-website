@@ -11,7 +11,7 @@ Observed on 2026-12-29 through public DNS and HTTP:
 | --- | --- |
 | DNS | Cloudflare zone `overstep.fr`; `blog`, `www`, `wp` and the apex are proxied |
 | `blog.overstep.fr` | Live WordPress. The proxy hides the origin address |
-| Apex and `www` | Redirect to `blog.overstep.fr`; the response body suggests the old host does it |
+| Apex and `www` | The old host redirects to the blog home page, over `http://` and without the path. `/radio/` still shows the old radio |
 | `wp.overstep.fr` | Answers HTTP 200 |
 | Mail | Cloudflare Email Routing (`MX`, SPF `TXT`): not part of this change |
 | CAA | None, so nothing blocks the Let's Encrypt certificate used by Pages |
@@ -103,7 +103,7 @@ domain, which still serves WordPress until step 4.
 
    1. DNS: replace the `blog` address record with a `CNAME` to
       `overstep-metaflash.github.io`, **Proxied**. Leave the apex, `www`, `wp`,
-      `MX` and `TXT` records unchanged.
+      `MX` and `TXT` records unchanged: the apex and `www` must stay proxied.
    2. Rules > Configuration Rules: for hostname `blog.overstep.fr`, set SSL to
       **Full**. `Full (strict)` would reject GitHub's certificate, and `Flexible`
       can loop. The rule leaves the other hostnames alone.
@@ -111,6 +111,24 @@ domain, which still serves WordPress until step 4.
       with the request limit set to **Fail open**.
 
    Then purge the Cloudflare cache for `blog.overstep.fr`.
+
+5. **Owner.** Once `blog` answers from the new site, send `overstep.fr` and
+   `www.overstep.fr` to it. Create one
+   [Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/)
+   (Rules > Redirect Rules):
+
+   | Field | Value |
+   | --- | --- |
+   | Custom filter expression | `(http.host in {"overstep.fr" "www.overstep.fr"})` |
+   | Type | Dynamic |
+   | Target expression | `concat("https://blog.overstep.fr", http.request.uri.path)` |
+   | Status code | 301 |
+   | Preserve query string | Enabled |
+
+   Do not use a `*overstep.fr` wildcard: it would also match `blog` and loop.
+   The rule keeps the path, so `/radio/` opens the new playlist page and
+   `/metaflash/` the restored section. Unknown paths return a 404 instead of the
+   home page. Cloudflare answers without contacting the old host.
 
 Visitors keep Cloudflare's certificate throughout, so there is no wait for a
 GitHub certificate. `Full` encrypts the connection to GitHub but does not validate
@@ -131,13 +149,22 @@ done
 - `/?p=4044#comment-51953` opens the right article and comment in a browser.
 - Refresh a real reader subscription to `/feed/` and record the result in #7.
 - Menu, Ruffle animations, audio and `/radio/` work in a browser.
-- The apex and `www` still redirect to the blog, and mail still arrives.
+- The apex and `www` redirect with a 301 to `https://blog.overstep.fr`, keeping
+  the path and query, and mail still arrives:
+
+  ```sh
+  for host in overstep.fr www.overstep.fr; do for path in / /radio/ '/?p=4044'; do
+    curl -s -o /dev/null -w "$host$path %{http_code} %{redirect_url}\n" "https://$host$path"
+  done; done
+  ```
+
 - **Owner.** Submit `https://blog.overstep.fr/sitemap.xml` in Search Console and
   watch its indexing report over the following weeks.
 
 ## Rollback
 
-1. **Owner.** Remove the Worker route and the Configuration Rule, then restore the
+1. **Owner.** Remove the Redirect Rule, the Worker route and the Configuration Rule,
+   then restore the
    recorded `blog` record, including its proxy status. Purge the cache.
 2. Remove the custom domain and restore the preview build:
 
@@ -153,5 +180,6 @@ Browsers cache permanent redirects. After a rollback, `/feed.xml` and
 ## Before shutting down the old host
 
 Keep it running until the checks have passed and rollback is no longer needed.
-Then move the apex and `www` redirects to Cloudflare, and decide what to do with
-`wp.overstep.fr`: all three may depend on that host.
+The apex and `www` no longer need it once the Redirect Rule works, but their
+proxied DNS records must remain. Decide first what to do with `wp.overstep.fr`,
+which may still depend on it.
