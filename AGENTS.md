@@ -36,7 +36,7 @@ Current references:
   inline-image visual acceptance.
 - `docs/audits/2026-11-16-radio.md`: Spotify replacement, historical track
   comparison, accepted unavailable-track omission, embedded player and dark theme.
-  The route is restored; version and browser acceptance remain pending in #4.
+  The route is restored and published; the owner had #4 closed on 2026-12-29.
 - GitHub issues #1–#7: cleanup, original media, radio and URL follow-up tasks.
   Issues #2 and #4 explicitly require every Flash totem menu button to work.
 - `docs/audits/2026-11-16-historical-links.md`: source-reviewed replacements for
@@ -98,7 +98,7 @@ Current references:
   query/feed regressions, local HTTP and Chrome evidence, and unresolved HTTP
   redirect/RSS-reader acceptance. A hosting choice does not waive release gates.
 - `docs/media-rights.json`: audio inventory and the owner's current instruction.
-- `migration/FIRST-VERSION.md` and other migration notes: historical milestones;
+- Early migration notes, removed from `migration/` and kept in Git history: milestones;
   prefer the current audit when older behavior/counts conflict.
 
 ## Toolchain and checks
@@ -347,7 +347,9 @@ see `docs/audits/2026-11-16-historical-links.md` for HTTP evidence and hosting l
 
 The selected Pages target is
 `https://overstep-metaflash.github.io/overstep-website/`, without a custom domain
-or DNS cutover. Site-artifact upload and deployment require both the repository
+or DNS cutover. `docs/dns-cutover.md` prepares the move to `blog.overstep.fr`; the
+repository variable `SITE_BASE_URL` selects the target and defaults to the preview.
+Both release gates are enabled, so any push to `main` deploys. Site-artifact upload and deployment require both the repository
 variable `PAGES_RELEASE_APPROVED=true` and `docs/media-rights.json` publication
 approval. The owner explicitly requested the first Pages deployment on 2026-11-16;
 `docs/releases/2026-11-16-pages.md` and the manifest record that authorization.
@@ -362,12 +364,12 @@ before validation or HTTP/browser review; a rebuild can overwrite prepared paths
 Do not enable production DNS while testing paths.
 
 `?p=ID` is currently a JavaScript redirect preserving comment hashes. `/feed/` is
-an HTML browser fallback to `feed.xml`. Neither is an HTTP permanent redirect or
-a guarantee of RSS-client compatibility. The owner selected GitHub Pages only in
-issue #7's review; retain these static fallbacks and direct `/feed.xml` links.
-Repository files cannot supply query-dependent HTTP redirects on Pages. Keep #7
-open until the static-host limitations are explicitly accepted or the hosting
-constraint is revised, and actual RSS-reader/released-origin checks are recorded.
+an HTML browser fallback to `feed.xml`. Neither is an HTTP permanent redirect.
+On 2026-12-29 the owner rejected JavaScript redirects for production because of
+search ranking, so they only serve the preview. `workers/legacy-redirects/` is the
+Cloudflare Worker prepared for the cutover: it returns real 301 responses in front
+of Pages. It is not deployed. Never move `blog.overstep.fr` without its route, and
+keep #7 open until the redirects are checked on the production domain.
 The latest local baseline is 80 Python tests and 19 JavaScript tests. Do not claim
 production SEO redirect coverage from local browser navigation. Keep unresolved paths
 explicit in `docs/remaining-local-links.json`; resolve them instead of extending
