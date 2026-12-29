@@ -4,6 +4,10 @@
 
 ### Changed
 
+- Prepare the move to `blog.overstep.fr`: a runbook with rollback, and a
+  `SITE_BASE_URL` repository variable that selects the published address. The
+  Pages preview stays the default.
+- Remove the early migration notes from the tree; they remain in Git history.
 - Organize article source filenames by local publication date and original URL
   slug, preserving public URLs and comment associations.
 - Enforce synchronization between maintained theme overrides and installed files.

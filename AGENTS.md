@@ -36,7 +36,7 @@ Current references:
   inline-image visual acceptance.
 - `docs/audits/2026-11-16-radio.md`: Spotify replacement, historical track
   comparison, accepted unavailable-track omission, embedded player and dark theme.
-  The route is restored; version and browser acceptance remain pending in #4.
+  The route is restored and published; the owner had #4 closed on 2026-12-29.
 - GitHub issues #1–#7: cleanup, original media, radio and URL follow-up tasks.
   Issues #2 and #4 explicitly require every Flash totem menu button to work.
 - `docs/audits/2026-11-16-historical-links.md`: source-reviewed replacements for
@@ -98,7 +98,7 @@ Current references:
   query/feed regressions, local HTTP and Chrome evidence, and unresolved HTTP
   redirect/RSS-reader acceptance. A hosting choice does not waive release gates.
 - `docs/media-rights.json`: audio inventory and the owner's current instruction.
-- `migration/FIRST-VERSION.md` and other migration notes: historical milestones;
+- Early migration notes, removed from `migration/` and kept in Git history: milestones;
   prefer the current audit when older behavior/counts conflict.
 
 ## Toolchain and checks
@@ -347,7 +347,9 @@ see `docs/audits/2026-11-16-historical-links.md` for HTTP evidence and hosting l
 
 The selected Pages target is
 `https://overstep-metaflash.github.io/overstep-website/`, without a custom domain
-or DNS cutover. Site-artifact upload and deployment require both the repository
+or DNS cutover. `docs/dns-cutover.md` prepares the move to `blog.overstep.fr`; the
+repository variable `SITE_BASE_URL` selects the target and defaults to the preview.
+Both release gates are enabled, so any push to `main` deploys. Site-artifact upload and deployment require both the repository
 variable `PAGES_RELEASE_APPROVED=true` and `docs/media-rights.json` publication
 approval. The owner explicitly requested the first Pages deployment on 2026-11-16;
 `docs/releases/2026-11-16-pages.md` and the manifest record that authorization.

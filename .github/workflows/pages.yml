@@ -15,7 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SITE_BASE_URL: https://overstep-metaflash.github.io/overstep-website/
+  # The DNS cutover sets this repository variable; see docs/dns-cutover.md.
+  SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://overstep-metaflash.github.io/overstep-website/' }}
 
 jobs:
   build:
