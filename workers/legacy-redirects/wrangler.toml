@@ -1,0 +1,6 @@
+# Cloudflare Worker in front of GitHub Pages; see docs/dns-cutover.md.
+# The production route is attached during the cutover, not by this file.
+name = "overstep-legacy-redirects"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true

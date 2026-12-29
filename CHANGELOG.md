@@ -7,6 +7,8 @@
 - Prepare the move to `blog.overstep.fr`: a runbook with rollback, and a
   `SITE_BASE_URL` repository variable that selects the published address. The
   Pages preview stays the default.
+- Add a Cloudflare Worker, not yet deployed, that answers old WordPress addresses
+  (`/?p=ID`, feeds, author archive, sitemap) with permanent HTTP redirects.
 - Remove the early migration notes from the tree; they remain in Git history.
 - Organize article source filenames by local publication date and original URL
   slug, preserving public URLs and comment associations.

@@ -364,12 +364,12 @@ before validation or HTTP/browser review; a rebuild can overwrite prepared paths
 Do not enable production DNS while testing paths.
 
 `?p=ID` is currently a JavaScript redirect preserving comment hashes. `/feed/` is
-an HTML browser fallback to `feed.xml`. Neither is an HTTP permanent redirect or
-a guarantee of RSS-client compatibility. The owner selected GitHub Pages only in
-issue #7's review; retain these static fallbacks and direct `/feed.xml` links.
-Repository files cannot supply query-dependent HTTP redirects on Pages. Keep #7
-open until the static-host limitations are explicitly accepted or the hosting
-constraint is revised, and actual RSS-reader/released-origin checks are recorded.
+an HTML browser fallback to `feed.xml`. Neither is an HTTP permanent redirect.
+On 2026-12-29 the owner rejected JavaScript redirects for production because of
+search ranking, so they only serve the preview. `workers/legacy-redirects/` is the
+Cloudflare Worker prepared for the cutover: it returns real 301 responses in front
+of Pages. It is not deployed. Never move `blog.overstep.fr` without its route, and
+keep #7 open until the redirects are checked on the production domain.
 The latest local baseline is 80 Python tests and 19 JavaScript tests. Do not claim
 production SEO redirect coverage from local browser navigation. Keep unresolved paths
 explicit in `docs/remaining-local-links.json`; resolve them instead of extending
